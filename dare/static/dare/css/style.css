@@ -1,0 +1,282 @@
+@media only screen and (max-width:768px){
+
+ body{
+    margin: 0;
+    padding: o;
+    background-color: #444;
+    
+ }
+
+.question-container{
+   position: fixed;
+   z-index: 1;
+   padding: 20px;
+   width: 80%;
+   margin: 40px auto;
+   text-align: center;
+}
+.animated-question{
+   animation: fadeIn 2s;
+}
+@keyframes fadeIn {
+   0%{
+      opacity: 0;
+   }
+   100%{
+      opacity: 1;
+   }
+   
+}
+#answer{
+   padding: 10px;
+   font-size: 18px;
+   border: none;
+   border-radius: 5px;
+   box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+   background-color: #fff;
+   
+}
+#submit{
+   padding: 10x 20px;
+   font-size: 18px;
+   border: none;
+   border-radius: 5px;
+   background-color: #4caf50;
+   color: #fff;
+   cursor: pointer;
+   width: 65px;
+}
+#question{
+   color:#fff;
+   font-size: 30px;
+   
+}
+
+
+#video-bg{
+   position: fixed;
+   top: 60px;
+   left: 0;
+   width: 100%;
+   height: 100vh;
+   object-fit: cover;
+   z-index: -1;
+}
+
+
+}
+.navbar{
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding: 10px;
+   background-color: #333;
+   color: #fff;
+   position: relative;
+}
+.search-bar{
+   display: flex;
+   align-items: center;
+}
+.search-bar input{
+   padding: 10px;
+   border: none;
+   border-radius: 5px 0 0 5px;
+}
+.search-btn{
+   padding: 10px;
+   border: none;
+   border-radius: 0 5px 5px 0;
+   background-color: #444;
+   color: #fff;
+   cursor: pointer;
+}
+.nav-menu{
+   display: flex;
+   align-items: center;
+}
+.dropdown{
+   position: relative;
+
+}
+.dropdown-btn{
+   background-color: #333;
+   border: none;
+   font-size: 24px;
+   cursor: pointer;
+}
+.dropdown-content{
+   display: none;
+   position: absolute;
+   top: 30px;
+   right: 0;
+   background-color: #333;
+   padding: 10px;
+   border-radius: 5px;
+}
+.dropdown-content a{
+   display: block;
+   padding: 10px;
+   color: #fff;
+   text-decoration: none;
+}
+.dropdown-content a:hover{
+   background-color: #444;
+}
+.dropdown:hover .dropdown-content{
+   display: block;
+}
+.span1{
+   font-style: italic;
+   font-family: Georgia, 'Times New Roman', Times, serif;
+   color: red;
+   font-size: 24px;
+   font-weight: bolder;
+}
+.span2{
+   color: #4caf50;
+   font-weight: bold;
+   font-size: 20px;
+}
+.center{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 10px 10px 15px rgba(0,0,0,0.05);
+}
+.center h1{
+  text-align: center;
+  padding: 20px 0;
+  border-bottom: 1px solid silver;
+}
+.center form{
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+form .txt_field{
+  position: relative;
+  border-bottom: 2px solid #adadad;
+  margin: 30px 0;
+}
+.txt_field input{
+  width: 100%;
+  padding: 0 5px;
+  height: 40px;
+  font-size: 16px;
+  border: none;
+  background: none;
+  outline: none;
+}
+.txt_field label{
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  color: #adadad;
+  transform: translateY(-50%);
+  font-size: 16px;
+  pointer-events: none;
+  transition: .5s;
+}
+.txt_field span::before{
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #2691d9;
+  transition: .5s;
+}
+.txt_field input:focus ~ label,
+.txt_field input:valid ~ label{
+  top: -5px;
+  color: #2691d9;
+}
+.txt_field input:focus ~ span::before,
+.txt_field input:valid ~ span::before{
+  width: 100%;
+}
+.pass{
+  margin: -5px 0 20px 5px;
+  color: #a6a6a6;
+  cursor: pointer;
+}
+.pass:hover{
+  text-decoration: underline;
+}
+input[type="submit"]{
+  width: 100%;
+  height: 50px;
+  border: 1px solid;
+  background: #2691d9;
+  border-radius: 25px;
+  font-size: 18px;
+  color: #e9f4fb;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+input[type="submit"]:hover{
+  border-color: #2691d9;
+  transition: .5s;
+}
+.signup_link{
+  margin: 30px 0;
+  text-align: center;
+  font-size: 16px;
+  color: #666666;
+}
+.signup_link a{
+  color: #2691d9;
+  text-decoration: none;
+}
+.signup_link a:hover{
+  text-decoration: underline;
+}
+.center-div{
+   margin: 20px auto;
+   margin-left: 50px;
+   padding-top: 25px;
+   align-items: center;
+}
+ 
+
+@media (max-width:768px){
+   .navbar{
+      flex-direction: column;
+      align-items: flex-start;
+   }
+   .logo{
+      margin-bottom: 10px;
+   }
+   .search-bar{
+      width: 100%;
+      margin-bottom: 10px;
+   }
+   
+   .search-bar input{
+      width: 80%;
+   }
+   .nav-menu{
+      width: 100%;
+      justify-content: flex-end;
+   }
+   .dropdown-content{
+      top: 40px;
+      right: 10px;
+   }
+   
+}
+@media (max-width:480px){
+   .search-bar input{
+      width:70%
+
+   }
+   .dropdown-btn{
+      font-size: 20px;
+   }
+}

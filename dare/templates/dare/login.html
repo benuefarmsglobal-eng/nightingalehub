@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    {% load static %}
+    <meta charset="utf-8">
+    <title>Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'dare/css/style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'dare/css/main.css' %}">
+  </head>
+  <body>
+    <center><h1 class="name"> <span class="flame-text">dare</span><span class="flame-text">-dare</span><span class="flame-text">-dare</span></h1></center>
+    <div class="center">
+      <h1>Login Here</h1>
+  
+
+      <div class="col-sm-10">
+  <h2>enter details to Login</h2>
+  
+</div>
+
+    
+  <form method="post">
+    {% csrf_token %}
+    <div class="row mb-3">
+    <label for="id_username" class="col-sm-4 col-form-label">username</label>
+    <div class="col-sm-10">
+      <input type="text" name="username" required aria-invalid="true" class="form-control" id="id_username">
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label for="id_password" class="col-sm-4 col-form-label">Password</label>
+    <div class="col-sm-10">
+      <input type="password" name="password" required aria-invalid="true" class="form-control" id="id_password">
+    </div>
+  </div>
+    <button type="submit" class="btn btn-success">Login</button>
+  </form>
+  <p>Don't have an account? <a href="{% url  'truth'  %}">Register here</a></p>
+
+    </div>
+
+  </body>
+</html>

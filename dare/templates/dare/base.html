@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'dare/css/style.css' %}">    
+    <link rel="stylesheet" type="text/css" href="{% static 'dare/css/dare.css' %}">
+    <script src="{% static 'dare/js/script.js' %}" defer></script> 
+    <script src="{% static 'dare/js/record.js' %}" defer></script>       
+    <title>dare</title>
+</head>
+<body>
+     <nav id="sidebar">
+        <ul>
+            <li>
+                <button onclick=togglesidebar() id="toggle-btn"><img src="{% static 'dare/menu_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg' %}"></button>
+           
+            </li>
+            <li><a href="{% url 'wallet' %}"> <span> wallet </span></a></li>
+            <li><button onclick=toggleSubMenu(this) class="dropdown-btn">  <span>create</span> </button>
+            <ul class="sub-menu">
+                <div>
+                <li><a href="{% url 'feed' %}"> follow</a></li>
+                <li><a href="{% url 'create_post' %}"> post</a></li>
+                </div>
+               </ul></li>
+            <li class="active"><a href="{% url 'profile' %}"> <span> profile</span></a></li>
+            <li><a href="{% url 'following' %}"> <span> following</span></a></li>
+            <li><a href="{% url 'create_challenge' %}"> <span> create dare</span></a></li>
+            <li><a href="{% url 'challenges' %}"> <span> dares</span></a></li>
+             <li>
+        <a href="">Submit Challenge</a>
+    </li>           
+            
+        </ul>
+    </nav>
+    </header>
+    <main>
+        <header>
+            <nav class="navbar">
+        <div class="logo"><span class="span1">Nigh</span><span class="span2">tingale</span> hub</div>
+        <div class="search-bar">
+            <input type="text" placeholder="search...">
+            <button class="search-btn">search</button>
+
+        </div>
+        <div class="nav-menu">
+            <div class="dropdown">
+                <button class="dropdown-btn" onclick="toggleDropdown()">&#8942;</button>
+                <div class="dropdown-content" id="dropdown-content">
+                    <a href="">lin1</a>
+                    <a href="">lin2</a>
+                    <a href="">lin3</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+        </header>
+        {% block content %}
+
+        {% endblock %}
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+@media only screen and (max-width:768px){
+
+header{
+    position: relative;
+    height: 80px;
+    overflow:hidden;
+    background-color: rgb(1, 11, 11);
+}
+ .name{
+    position:fixed;
+ }
+  #span1{
+    color: red;
+    
+    font-weight: bolder;
+ }
+ #span2{
+    color: yellow;
+    font-weight: bold;
+ }
+ #span3{
+    color: green;
+    font-weight: normals;
+ }
+ 
+}

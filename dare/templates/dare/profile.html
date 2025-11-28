@@ -1,0 +1,40 @@
+{% extends 'dare/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="center-div"> 
+
+{% if profile.profile_pics %}
+      <img src="{{ profile.profile_pics.url }}" alt="profile photo" width='400px' height='50px'>
+{% else %}
+     <img src="{% static 'dare/FB_IMG_1759909077667.jpg' %}" alt="profile photo" width='400px' height='50px'>
+{% endif %}
+  
+  <h2>{{ user.username }}</h2>
+</br>
+  <h3> Name:<small> {{ user.first_name }} {{ user.last_name }}</small></h3>
+  <h3>Contact:<small>{{ user.username }}</small></h3>
+  <h3>Email: <small>{{ user.email }}</small></h3>
+  </br>
+  <h3>Following: <small>{{ following.count }}</small></h3>
+  </br>
+  <h3>Posts</h3>
+  {% for Post in user_posts %}
+    <p>{{ Post.content }}</p>
+    <p>posted on: {{ Post.created_at }}</p>
+{% empty %}
+     <p>no posts yet.</p>
+{% endfor %}
+
+     <h1>hello geeeee</h1>
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">add image </button>
+</form>
+
+</div>
+  
+
+{% endblock %}

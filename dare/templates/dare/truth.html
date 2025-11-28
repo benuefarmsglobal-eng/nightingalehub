@@ -1,0 +1,33 @@
+
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'dare/css/style.css' %} ">
+    <link rel="stylesheet" href="{% static 'dare/css/truth.css' %}">
+    
+    
+    <title>truth question</title>
+</head>
+<body>
+    <header>
+        <h1 class="name"><span id="span1">Nigh</span><span id="span2">tingale</span> <span id="span3">mind</span></h1>
+    </header>
+    
+    
+    <div class="question-container">
+        <h2 id="question" class="animated-question"></h2>
+        <input id="answer" type="text" placeholder="type your answer here">
+       <hr> <button id="submit">submit</button>
+       <video id="video-bg" autoplay loop >
+        <source src="{% static 'dare/GRACIE MIND.mp4' %}">
+        </video>
+
+
+    </div>
+    <script>const proceed="{% url 'register' %}";</script>
+    
+   <script src="{% static 'dare/js/script1.js' %}"></script> 
+</body>
+</html>

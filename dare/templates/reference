@@ -1,0 +1,6 @@
+def accept_challenge(request, challenge_id):
+    challenge = Challenge.objects.get(id=challenge_id)
+    acceptance = ChallengeAcceptance.objects.create(challenge=challenge, acceptor=request.user)
+    wallet = Wallet.objects.get(user=request.user)
+    wallet.withdraw(challenge.amount)
+    return render(request,'dare/challenge_acceptance.html', {'acceptance':acceptance, 'now':timezone.now()})

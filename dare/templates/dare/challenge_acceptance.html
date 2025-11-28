@@ -1,0 +1,66 @@
+{% extends 'dare/base.html' %}
+
+{% block content %}
+<h2>{{ acceptance.challenge.title }}</h2>
+<small> created by:</small><h2> {{ acceptance.challenge.creator }}</h2>
+<small> accepted by:</small><h2> {{ acceptance.challenge.acceptor }}</h2>
+<p>{{ acceptance.challenge.description }}</p>
+<p>Time remaining: <span id="countdown"></span></p>
+<button id="record-button">Record</button>
+<button id="stop-button" disabled>stop</button>
+<video id="video" width="320" height="240" controls></video>
+
+<script>
+    const countdown = document.getElementById('countdown');
+    const recordButton = document.getElementById('record-button');
+    const stopButton = document.getElementById('stop-button');
+    const video = document.getElementById('video');
+
+    let timeRemaining = {{ acceptance.end_time|date:"U" }} - {{ now|date:"U" }};
+    let mediaRecorder;
+    let chunks = [];
+
+recordButton.addEventListener('click', () => {
+    navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => {
+            video.srcObject = stream;
+            video.play();
+            mediaRecorder = new MediaRecorder(stream);
+            mediaRecorder.ondataavailable = (e) => {
+                chunks.push(e.data);
+            };
+            mediaRecorder.start(1000); // Start recording in 1-second chunks
+            recordButton.disabled = true;
+            stopButton.disabled = false;
+        })
+        .catch(error => console.error(error));
+});
+
+stopButton.addEventListener('click', () => {
+    mediaRecorder.stop();
+    video.srcObject = null;
+    const videoBlob = new Blob(chunks, { type: 'video/webm' });
+    const formData = new FormData();
+    formData.append('video', videoBlob, 'video.webm');
+    const csrftoken = document.cookie.match(/csrftoken=([^;]+)/)[1];
+    fetch('{% url 'submit_challenge' acceptance.id %}', {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-CSRFToken': csrftoken,
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+        window.location.href = '{% url 'challenges' %}';
+    });
+    recordButton.disabled = false;
+    stopButton.disabled = true;
+});
+</script>
+
+
+
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'dare/base.html' %}
+
+{% block content %}
+
+
+<h1>video list</h1>
+        <div class="center-div">
+<ul>
+    {% for video in videos %}
+    <li>
+        <h1>{{ video.challenge_acceptance }}</h1>
+<video width="320" height="240" controls>
+    <source src="{{ video.video.url }}" type="video/webm">
+</video>
+    </li><hr></hr>
+    {% endfor %}
+</ul>
+</div>
+
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'dare/base.html' %}
+
+{% block content %}
+{% if messages %}
+          {% for message in messages %}
+              {% if message.tags == 'error' %}
+                  <center><h4 style="color: firebrick;">{{message}}</h4></center>
+              {% else %}
+                  <center><h4 style="color: dodgerblue;">{{message}}</h4></center>
+              {% endif %}
+          {% endfor %}
+      {% endif %} 
+
+
+<h1>Wallet Details</h1>
+    <p>Balance: {{ wallet.balance }}</p>
+    <p>Created at: {{ wallet.created_at }}</p>
+
+
+
+    <a href="{% url 'deposit' %}"> <span> deposit</span></a>-----<a href="{% url 'withdrawal' %}"> <span> withdraw</span></a>
+
+    {% endblock %}

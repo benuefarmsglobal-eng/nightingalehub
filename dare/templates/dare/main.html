@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{% static 'dare/css/main.css' %}">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <div class="image-slider">
+            <img src="{% static 'dare/FB_IMG_1759908918733.jpg' %}">
+            <img src="{% static 'dare/FB_IMG_1759909021326.jpg' %}">
+            <img src="{% static 'dare/FB_IMG_1759909077667.jpg' %}">
+        </div>
+        <h1 class="name"><!--<span id="span1">Nigh</span><span id="span2">tingale</span> <span id="span3">hub</span>--><span class="flame-text">dare</span></h1>
+        <button class="login-btn"><a href="{% url 'login' %}">login</a></button>
+    </header>
+    <main>
+    <div class="center-content">
+        <h1>
+            you are welcome to <span class="flame-text">dare</span>
+        </h1>
+        <h2>A Place where you test your limits </h2>
+        <p><span id="span4">if you are not brave enough</span><span id="span5"> exit now</span><span id="span6"> but if you got balls, lets get you started </span></p>
+    </div>
+    <button type="button"><a href="{% url 'truth' %}"> proceed</a></button>
+    </main>
+</body>
+</html>

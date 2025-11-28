@@ -1,0 +1,41 @@
+{% extends 'dare/base.html' %}
+ {% load static %}
+<link rel="stylesheet" type="text/css" href="{% static 'dare/css/feed.css' %}">    
+
+{% block content %}
+ <div class="center-div"> 
+
+<ul>
+  
+    {% for post in posts %}
+    <h3> visit nightingalehub for exciting discussions</h3>{% for video in videos %}
+    <li>
+        
+    </li><hr></hr>
+    {% endfor %}
+
+    <li><h1>
+      
+  {% if Profile.user_profile.profile_pics %}
+      <img src="{{ Profile.profile_pics.url }}" alt="profile photo" width='400px' height='50px'>
+{% else %}
+     <img src="{% static 'dare/FB_IMG_1759909077667.jpg' %}" alt="profile photo" width='400px' height='50px'>
+{% endif %}
+
+
+{{ post.user.username}}</h1>-- <small>{{ post.content }}--{{ post.created_at}}</small></li>
+      
+
+    {% endfor %}
+    
+  </ul>
+  <h2>Users to follow:</h2>
+{% for user in users_to_follow %}
+    <h2>{{ user.username }}
+    <a href="{% url 'follow' user.id%}"><button>Follow</button></a><h2>
+    
+{% endfor %}
+    </div>
+
+  HELLO GUYS
+{% endblock %}

@@ -1,0 +1,10 @@
+from django.apps import AppConfig
+
+
+class DareConfig(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'dare'
+    
+
+    def ready(self):
+        import dare.signals

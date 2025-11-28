@@ -1,0 +1,25 @@
+{% extends 'dare/base.html' %}
+
+{% block content %}
+  <ul>
+    <li>
+{% for challenge in challenges %}
+    <h2>{{ challenge.name }}</h2>
+    {% if challenge.accepted_by == request.user %}
+       {{challenge.creator }}--{{ challenge.description }}--{{ challenge.amount }}  <button disabled>Accepted by you</button>
+    {% elif challenge.accepted %}
+       {{challenge.creator }}--{{ challenge.description }}--{{ challenge.amount }}  <button disabled>Accepted by {{ challenge.acceptor.username }}</button>
+    {% elif challenge.creator == request.user %}
+      {{challenge.creator }}--{{ challenge.description }}--{{ challenge.amount }}  <button disabled>You created this challenge</button>
+    {% else %}
+        <form action="{% url 'accept_challenge' challenge.id %}" method="post">
+            {% csrf_token %}
+          {{challenge.creator }}--{{ challenge.description }}--{{ challenge.amount }}   <button type="submit">Accept Challenge</button>
+        </form>
+    {% endif %}
+{% endfor %}
+    </li>
+  </ul>
+
+
+{% endblock %}
